@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musterversicherung - Self-Service</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 1rem; background: #f6f7f9; color: #1d2330; }
+  h1 { font-size: 1.2rem; margin: 0 0 .25rem; }
+  p.note { font-size: .85rem; color: #5a6275; margin: 0 0 1rem; }
+  #log { display: flex; flex-direction: column; gap: .6rem; min-height: 50vh; }
+  .msg { padding: .6rem .8rem; border-radius: 10px; white-space: pre-wrap; line-height: 1.4; }
+  .user { align-self: flex-end; background: #1f5fbf; color: #fff; max-width: 80%; }
+  .assistant { align-self: flex-start; background: #fff; border: 1px solid #dde1e8; max-width: 90%; }
+  .tools { font-size: .75rem; color: #5a6275; margin-top: .3rem; }
+  form { display: flex; gap: .5rem; margin-top: 1rem; }
+  input { flex: 1; padding: .7rem; border: 1px solid #c5cbd6; border-radius: 8px; font-size: 1rem; }
+  button { padding: .7rem 1.1rem; border: 0; border-radius: 8px; background: #1f5fbf; color: #fff; font-size: 1rem; cursor: pointer; }
+  button:disabled { opacity: .5; }
+</style>
+</head>
+<body>
+<h1>Musterversicherung Self-Service-Assistent</h1>
+<p class="note">Demo mit fiktiven Bedingungen und Kunden (z. B. Police MV-100001). Bitte keine echten persönlichen Daten eingeben.</p>
+<div id="log" aria-live="polite"></div>
+<form id="form">
+  <label for="q" hidden>Nachricht</label>
+  <input id="q" autocomplete="off" placeholder="z. B. Ist mein Fahrrad gegen Diebstahl versichert?" required maxlength="4000">
+  <button id="send">Senden</button>
+</form>
+<script>
+  const history = [];
+  const log = document.getElementById("log");
+  const form = document.getElementById("form");
+  const input = document.getElementById("q");
+  const send = document.getElementById("send");
+
+  function add(role, text, tools) {
+    const div = document.createElement("div");
+    div.className = "msg " + role;
+    div.textContent = text;
+    if (tools && tools.length) {
+      const t = document.createElement("div");
+      t.className = "tools";
+      t.textContent = "Tools: " + tools.join(", ");
+      div.appendChild(t);
+    }
+    log.appendChild(div);
+    div.scrollIntoView({ behavior: "smooth" });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    add("user", text);
+    history.push({ role: "user", content: text });
+    send.disabled = true;
+    try {
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-30) }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || res.statusText);
+      history.push({ role: "assistant", content: data.answer });
+      add("assistant", data.answer, data.tools_used);
+    } catch (err) {
+      history.pop();
+      add("assistant", "Fehler: " + err.message);
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  });
+</script>
+</body>
+</html>
