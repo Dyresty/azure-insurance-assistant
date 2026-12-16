@@ -1,0 +1,146 @@
+[
+  {
+    "question": "Wie hoch ist die Selbstbeteiligung in der Teilkasko?",
+    "expected": [
+      "kfz-2"
+    ]
+  },
+  {
+    "question": "Was kostet mich die Selbstbeteiligung in der Vollkasko?",
+    "expected": [
+      "kfz-3"
+    ]
+  },
+  {
+    "question": "Bin ich bei einem selbst verschuldeten Unfall am eigenen Auto abgesichert?",
+    "expected": [
+      "kfz-3"
+    ]
+  },
+  {
+    "question": "Wirkt sich ein Teilkaskoschaden auf meinen Schadenfreiheitsrabatt aus?",
+    "expected": [
+      "kfz-4"
+    ]
+  },
+  {
+    "question": "Wie lange habe ich Zeit, einen Kfz-Schaden zu melden?",
+    "expected": [
+      "kfz-5"
+    ]
+  },
+  {
+    "question": "Was muss ich nach einem Wildunfall einreichen?",
+    "expected": [
+      "kfz-5"
+    ]
+  },
+  {
+    "question": "Wird ein Mietwagen nach einem Unfall bezahlt?",
+    "expected": [
+      "kfz-6"
+    ]
+  },
+  {
+    "question": "Bis zu welcher Summe ist die Kfz-Haftpflicht gedeckt?",
+    "expected": [
+      "kfz-1"
+    ]
+  },
+  {
+    "question": "Ist mein Fahrrad gegen Diebstahl versichert?",
+    "expected": [
+      "hausrat-3"
+    ]
+  },
+  {
+    "question": "Wie viel zahlt die Hausratversicherung bei Fahrraddiebstahl im Tarif Komfort?",
+    "expected": [
+      "hausrat-3"
+    ]
+  },
+  {
+    "question": "Sind Überschwemmungsschäden in der Hausratversicherung eingeschlossen?",
+    "expected": [
+      "hausrat-2"
+    ]
+  },
+  {
+    "question": "Ab welcher Windstärke zahlt die Hausrat bei Sturm?",
+    "expected": [
+      "hausrat-2"
+    ]
+  },
+  {
+    "question": "Wie viel Prozent der Versicherungssumme sind Schmuck und Bargeld versichert?",
+    "expected": [
+      "hausrat-1"
+    ]
+  },
+  {
+    "question": "Welche Schäden sind in der Hausratversicherung ausgeschlossen?",
+    "expected": [
+      "hausrat-4"
+    ]
+  },
+  {
+    "question": "Wie hoch ist die Selbstbeteiligung im Hausrat-Tarif Basis?",
+    "expected": [
+      "hausrat-5"
+    ]
+  },
+  {
+    "question": "Muss ich nach einem Einbruch die Polizei informieren?",
+    "expected": [
+      "hausrat-6"
+    ]
+  },
+  {
+    "question": "Wie wird ein zerstörter Fernseher entschädigt, Neuwert oder Zeitwert?",
+    "expected": [
+      "hausrat-7"
+    ]
+  },
+  {
+    "question": "Wann wird die Entschädigung ausgezahlt?",
+    "expected": [
+      "hausrat-7"
+    ]
+  },
+  {
+    "question": "Sind meine Kinder in der Haftpflicht mitversichert?",
+    "expected": [
+      "haftpflicht-1"
+    ]
+  },
+  {
+    "question": "Wie hoch ist die Deckungssumme der Privathaftpflicht?",
+    "expected": [
+      "haftpflicht-2"
+    ]
+  },
+  {
+    "question": "Bin ich versichert, wenn ich den Schlüssel eines Freundes verliere?",
+    "expected": [
+      "haftpflicht-3"
+    ]
+  },
+  {
+    "question": "Zahlt die Haftpflicht Schäden durch meinen Hund?",
+    "expected": [
+      "haftpflicht-4"
+    ]
+  },
+  {
+    "question": "Darf ich nach einem Schaden die Haftung selbst anerkennen?",
+    "expected": [
+      "haftpflicht-6"
+    ]
+  },
+  {
+    "question": "Wie hoch ist die Selbstbeteiligung in der Privathaftpflicht?",
+    "expected": [
+      "haftpflicht-5"
+    ]
+  }
+]

@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from langchain_core.messages import AIMessage, HumanMessage
 from mcp.server.fastmcp import FastMCP
@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from app.agent import get_agent
 from app.config import settings
 from app.privacy import redact
+from app.ratelimit import RateLimiter, rate_limit_dependency
 from app.tools import search_policy_terms
 
 
@@ -64,7 +65,10 @@ def chat_ui() -> FileResponse:
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
-@app.post("/chat", response_model=ChatResponse)
+chat_limiter = RateLimiter(settings.CHAT_RATE_LIMIT_PER_MINUTE or 10**9)
+
+
+@app.post("/chat", response_model=ChatResponse, dependencies=[Depends(rate_limit_dependency(chat_limiter))])
 async def chat(request: ChatRequest) -> ChatResponse:
     history = [
         HumanMessage(m.content) if m.role == "user" else AIMessage(m.content) for m in request.messages

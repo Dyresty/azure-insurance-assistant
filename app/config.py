@@ -31,6 +31,9 @@ class Settings:
         "APPLICATIONINSIGHTS_CONNECTION_STRING", ""
     )
 
+    # Requests per minute and client IP on /chat (0 disables the limit)
+    CHAT_RATE_LIMIT_PER_MINUTE: int = int(os.getenv("CHAT_RATE_LIMIT_PER_MINUTE", "20"))
+
     AGENT_MAX_STEPS: int = int(os.getenv("AGENT_MAX_STEPS", "8"))
 
 

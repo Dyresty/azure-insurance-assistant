@@ -38,6 +38,13 @@ def test_chat_runs_tool_loop(client, monkeypatch):
     assert res.json() == {"answer": "Ja, mit eigenem Schloss (Hausrat HR-2026, Abschnitt 3).", "tools_used": ["search_policy_terms"]}
 
 
+def test_chat_returns_429_when_limit_hit(client, monkeypatch):
+    monkeypatch.setattr(main, "get_agent", scripted_agent)
+    monkeypatch.setattr(main.chat_limiter, "limit", 0)
+    res = client.post("/chat", json={"messages": [{"role": "user", "content": "Hallo"}]})
+    assert res.status_code == 429
+
+
 def test_chat_validates_input(client):
     assert client.post("/chat", json={"messages": []}).status_code == 422
     assert client.post("/chat", json={"messages": [{"role": "system", "content": "x"}]}).status_code == 422

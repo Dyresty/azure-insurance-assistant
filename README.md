@@ -29,12 +29,13 @@ GitHub Actions ──OIDC──> ACR build ──> new Container App revision �
 
 ## Status
 
-- [x] Agent, tools, chat UI, MCP endpoint, offline mode, tests (14 passing)
+- [x] Agent, tools, chat UI, MCP endpoint, offline mode, tests (19 passing)
 - [x] Bicep template for all Azure resources and role assignments
 - [x] GitHub Actions pipeline (test, Bicep build, ACR build, rollout, smoke test)
 - [ ] First deployment to Azure and data ingestion
-- [ ] Retrieval evaluation on labelled questions (Hit@k, MRR, faithfulness)
-- [ ] Customer login (Entra External ID) and rate limiting in front of `/chat`
+- [x] Retrieval evaluation on 24 labelled questions (Hit@k, MRR, faithfulness)
+- [x] Rate limiting on `/chat` (per client IP, default 20 requests per minute)
+- [ ] Customer login (Entra External ID) in front of `/chat`
 
 ## Features
 
@@ -52,6 +53,23 @@ GitHub Actions ──OIDC──> ACR build ──> new Container App revision �
   budget alert in the same Bicep template.
 - **Offline mode:** with empty Azure settings the app uses a local keyword search, an in-memory store and any
   OpenAI-compatible model server (e.g. Ollama). Tests always run offline.
+
+## Evaluation
+
+`eval/questions.json` holds 24 German customer questions, each labelled with the clause that answers it.
+
+```bash
+python -m scripts.evaluate_retrieval --k 3                  # Hit@3 and MRR
+python -m scripts.evaluate_retrieval --k 3 --faithfulness   # plus LLM check that answers stick to the clauses
+```
+
+It uses whichever search backend is configured, so the same command compares the offline keyword search with
+Azure AI Search hybrid retrieval.
+
+| Backend | Hit@3 | MRR |
+|---|---|---|
+| Local keyword search (offline) | 0.750 | 0.632 |
+| Azure AI Search hybrid | not measured yet | not measured yet |
 
 ## Run locally
 
@@ -97,5 +115,5 @@ Tear down: `az group delete -n rg-insassist`.
 ## Limits
 
 - Demo data and customers are fictitious. There is no customer login, so anyone with the URL can file a demo claim
-  for a demo policy; a real deployment would put Entra External ID in front of `/chat` and rate-limit it.
+  for a demo policy; a real deployment would put Entra External ID in front of `/chat`. The rate limit is held in memory, so it applies per replica.
 - The free AI Search tier allows one service per subscription and 50 MB of data.
