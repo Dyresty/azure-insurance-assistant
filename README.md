@@ -100,8 +100,10 @@ python -m scripts.ingest_search
 python -m scripts.seed_tables
 
 # 3. First image and the Container App
-az acr build -r <acrName> -t assistant:v1 .
-# Free trial subscriptions block ACR Tasks. Without Docker, build the image from Linux wheels instead:
+az acr login -n <acrName>
+docker build -t <acrName>.azurecr.io/assistant:v1 .
+docker push <acrName>.azurecr.io/assistant:v1
+# Fallback without Docker (az acr build is blocked on free trial subscriptions), from Linux wheels:
 #   az acr import -n <acrName> --source docker.io/library/python:3.12-slim --image assistant:base
 #   uv pip install -r requirements.txt --target build/site --python-platform x86_64-manylinux_2_28 --python-version 3.12
 #   python scripts/push_image.py <acrName>.azurecr.io "$(az acr login -n <acrName> --expose-token --query accessToken -o tsv)" . build/site v1
@@ -110,7 +112,7 @@ az deployment group create -g rg-insassist -f infra/main.bicep \
      containerImage=<acrName>.azurecr.io/assistant:v1
 ```
 
-After that, every push to `main` is tested, built in ACR and rolled out. Set these GitHub repository variables
+After that, every push to `main` is tested, built with Docker on the runner, pushed to ACR and rolled out. Set these GitHub repository variables
 (not secrets, nothing here is sensitive): `AZURE_CLIENT_ID` (output `deployClientId`), `AZURE_TENANT_ID`,
 `AZURE_SUBSCRIPTION_ID`, `ACR_NAME`, `CONTAINER_APP`, `RESOURCE_GROUP`.
 
