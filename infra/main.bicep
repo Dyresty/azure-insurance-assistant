@@ -81,7 +81,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
 resource chatModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: openAi
   name: 'gpt-4.1-mini'
-  sku: { name: 'GlobalStandard', capacity: 30 } // new subscriptions have no regional quota for current models
+  sku: { name: 'GlobalStandard', capacity: 10 } // 10k tokens per minute ceiling; new subscriptions have no regional quota for current models
   properties: {
     model: { format: 'OpenAI', name: 'gpt-4.1-mini', version: '2025-04-14' }
   }
@@ -229,7 +229,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (!empty(containerImag
       ]
       scale: {
         minReplicas: 0 // scale to zero: no cost while nobody uses the demo
-        maxReplicas: 3
+        maxReplicas: 1 // one replica, so the in-memory limits apply to all traffic
         rules: [ { name: 'http', http: { metadata: { concurrentRequests: '20' } } } ]
       }
     }

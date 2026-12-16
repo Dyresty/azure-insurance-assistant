@@ -66,9 +66,14 @@ def chat_ui() -> FileResponse:
 
 
 chat_limiter = RateLimiter(settings.CHAT_RATE_LIMIT_PER_MINUTE or 10**9)
+daily_limiter = RateLimiter(settings.CHAT_DAILY_LIMIT or 10**9, window_seconds=86400)
 
 
-@app.post("/chat", response_model=ChatResponse, dependencies=[Depends(rate_limit_dependency(chat_limiter))])
+@app.post(
+    "/chat",
+    response_model=ChatResponse,
+    dependencies=[Depends(rate_limit_dependency(chat_limiter, daily_limiter))],
+)
 async def chat(request: ChatRequest) -> ChatResponse:
     history = [
         HumanMessage(m.content) if m.role == "user" else AIMessage(m.content) for m in request.messages

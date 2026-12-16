@@ -121,6 +121,9 @@ Tear down: `az group delete -n rg-insassist`.
 ## Limits
 
 - Demo data and customers are fictitious. There is no customer login, so anyone with the URL can file a demo claim
-  for a demo policy; a real deployment would put Entra External ID in front of `/chat`. The rate limit is held in memory, so it applies per replica.
+  for a demo policy; a real deployment would put Entra External ID in front of `/chat`.
+- The URL is public, so model usage is capped: 20 chats per minute per client IP, 300 chats per 24 hours in total
+  (`CHAT_DAILY_LIMIT`), one replica so these in-memory limits cover all traffic, and a 10k tokens per minute ceiling
+  on the chat model deployment. The Azure budget alert only sends an email, it does not stop spending.
 - The chat model runs as a Global Standard deployment, so prompts may be processed outside the EU (stored data stays in the region). A subscription with regional or Data Zone quota would avoid that.
 - The free AI Search tier allows one service per subscription and 50 MB of data.

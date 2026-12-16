@@ -31,9 +31,12 @@ def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-def rate_limit_dependency(limiter: RateLimiter):
+def rate_limit_dependency(limiter: RateLimiter, daily: RateLimiter | None = None):
     def dependency(request: Request) -> None:
         if not limiter.check(client_ip(request)):
             raise HTTPException(status_code=429, detail="Too many requests, please wait a minute.")
+        # one shared key: caps total chats per 24 hours across all callers
+        if daily and not daily.check("all"):
+            raise HTTPException(status_code=429, detail="The demo has reached its daily limit, please try again tomorrow.")
 
     return dependency

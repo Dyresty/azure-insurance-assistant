@@ -45,6 +45,16 @@ def test_chat_returns_429_when_limit_hit(client, monkeypatch):
     assert res.status_code == 429
 
 
+def test_chat_daily_limit_applies_across_clients(client, monkeypatch):
+    monkeypatch.setattr(main, "get_agent", scripted_agent)
+    monkeypatch.setattr(main.daily_limiter, "limit", 1)
+    monkeypatch.setattr(main.daily_limiter, "hits", type(main.daily_limiter.hits)(main.daily_limiter.hits.default_factory))
+    body = {"messages": [{"role": "user", "content": "Hallo"}]}
+    assert client.post("/chat", json=body, headers={"x-forwarded-for": "1.1.1.1"}).status_code == 200
+    res = client.post("/chat", json=body, headers={"x-forwarded-for": "2.2.2.2"})
+    assert res.status_code == 429 and "daily limit" in res.json()["detail"]
+
+
 def test_chat_validates_input(client):
     assert client.post("/chat", json={"messages": []}).status_code == 422
     assert client.post("/chat", json={"messages": [{"role": "system", "content": "x"}]}).status_code == 422
