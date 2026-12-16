@@ -8,14 +8,14 @@ Runs on Azure with no keys or passwords anywhere: every service is accessed with
 Entra ID role assignments. Infrastructure is Bicep, deployment is GitHub Actions with OIDC.
 
 ```
-Browser chat UI ──> Azure Container Apps (FastAPI + LangGraph agent, scale 0-3)
+Browser chat UI ──> Azure Container Apps (FastAPI + LangGraph agent, scale 0-1)
                         │  managed identity (no secrets)
                         ├──> Azure OpenAI  gpt-4.1-mini (Global Standard), text-embedding-3-small
                         ├──> Azure AI Search  hybrid BM25 + vector, RRF fusion  (policy terms)
                         ├──> Azure Table Storage  policies, claims
                         └──> Application Insights / Log Analytics  (PII masked before logging)
 Other agents ──MCP──> /mcp  (read-only: search_policy_terms)
-GitHub Actions ──OIDC──> ACR build ──> new Container App revision ──> smoke test
+GitHub Actions ──OIDC──> docker build, push to ACR ──> new Container App revision ──> smoke test
 ```
 
 ## Goals
@@ -29,12 +29,12 @@ GitHub Actions ──OIDC──> ACR build ──> new Container App revision �
 
 ## Status
 
-- [x] Agent, tools, chat UI, MCP endpoint, offline mode, tests (19 passing)
+- [x] Agent, tools, chat UI, MCP endpoint, offline mode, tests (20 passing)
 - [x] Bicep template for all Azure resources and role assignments
-- [x] GitHub Actions pipeline (test, Bicep build, ACR build, rollout, smoke test)
-- [ ] First deployment to Azure and data ingestion
+- [x] GitHub Actions pipeline (test, Bicep build, Docker build and push, rollout, smoke test)
+- [x] First deployment to Azure and data ingestion
 - [x] Retrieval evaluation on 24 labelled questions (Hit@k, MRR, faithfulness)
-- [x] Rate limiting on `/chat` (per client IP, default 20 requests per minute)
+- [x] Usage limits on `/chat` (20 per minute per client IP, 300 per day in total)
 - [ ] Customer login (Entra External ID) in front of `/chat`
 
 ## Features
