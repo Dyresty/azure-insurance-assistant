@@ -66,10 +66,10 @@ python -m scripts.evaluate_retrieval --k 3 --faithfulness   # plus LLM check tha
 It uses whichever search backend is configured, so the same command compares the offline keyword search with
 Azure AI Search hybrid retrieval.
 
-| Backend | Hit@3 | MRR |
-|---|---|---|
-| Local keyword search (offline) | 0.750 | 0.632 |
-| Azure AI Search hybrid | not measured yet | not measured yet |
+| Backend | Hit@3 | MRR | Faithfulness |
+|---|---|---|---|
+| Local keyword search (offline) | 0.750 | 0.632 | not measured |
+| Azure AI Search hybrid | 1.000 | 0.896 | 0.958 |
 
 ## Run locally
 
