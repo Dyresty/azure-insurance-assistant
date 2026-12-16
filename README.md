@@ -101,6 +101,10 @@ python -m scripts.seed_tables
 
 # 3. First image and the Container App
 az acr build -r <acrName> -t assistant:v1 .
+# Free trial subscriptions block ACR Tasks. Without Docker, build the image from Linux wheels instead:
+#   az acr import -n <acrName> --source docker.io/library/python:3.12-slim --image assistant:base
+#   uv pip install -r requirements.txt --target build/site --python-platform x86_64-manylinux_2_28 --python-version 3.12
+#   python scripts/push_image.py <acrName>.azurecr.io "$(az acr login -n <acrName> --expose-token --query accessToken -o tsv)" . build/site v1
 az deployment group create -g rg-insassist -f infra/main.bicep \
   -p adminPrincipalId=$ME githubRepo=<owner>/<repo> budgetEmail=<you@example.com> \
      containerImage=<acrName>.azurecr.io/assistant:v1
