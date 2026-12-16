@@ -81,7 +81,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
 resource chatModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: openAi
   name: 'gpt-4o-mini'
-  sku: { name: 'DataZoneStandard', capacity: 30 } // processing stays inside the EU data zone
+  sku: { name: 'Standard', capacity: 30 } // regional deployment, processing stays in Sweden Central
   properties: {
     model: { format: 'OpenAI', name: 'gpt-4o-mini', version: '2024-07-18' }
   }

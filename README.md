@@ -10,7 +10,7 @@ Entra ID role assignments. Infrastructure is Bicep, deployment is GitHub Actions
 ```
 Browser chat UI ──> Azure Container Apps (FastAPI + LangGraph agent, scale 0-3)
                         │  managed identity (no secrets)
-                        ├──> Azure OpenAI  gpt-4o-mini (EU Data Zone), text-embedding-3-small
+                        ├──> Azure OpenAI  gpt-4o-mini (Sweden Central), text-embedding-3-small
                         ├──> Azure AI Search  hybrid BM25 + vector, RRF fusion  (policy terms)
                         ├──> Azure Table Storage  policies, claims
                         └──> Application Insights / Log Analytics  (PII masked before logging)
@@ -46,7 +46,7 @@ GitHub Actions ──OIDC──> ACR build ──> new Container App revision �
   Reciprocal Rank Fusion. One chunk per numbered clause, so every answer can cite document and section.
 - **MCP server** at `/mcp` (streamable HTTP, stateless). It exposes only the read-only search tool; writing tools
   stay behind the chat flow.
-- **Data protection:** EU region and EU Data Zone model deployment, IBAN/e-mail/phone masked before logs and
+- **Data protection:** EU region and a regional (not global) model deployment, IBAN/e-mail/phone masked before logs and
   telemetry, stateless API (the client keeps the chat history, nothing is stored except filed claims),
   local auth disabled on Azure OpenAI, AI Search and Storage.
 - **Operations:** OpenTelemetry to Application Insights, liveness/readiness probes, scale to zero,
