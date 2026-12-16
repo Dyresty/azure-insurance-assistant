@@ -10,7 +10,7 @@ Entra ID role assignments. Infrastructure is Bicep, deployment is GitHub Actions
 ```
 Browser chat UI ──> Azure Container Apps (FastAPI + LangGraph agent, scale 0-3)
                         │  managed identity (no secrets)
-                        ├──> Azure OpenAI  gpt-4o-mini (Sweden Central), text-embedding-3-small
+                        ├──> Azure OpenAI  gpt-4.1-mini (Sweden Central), text-embedding-3-small
                         ├──> Azure AI Search  hybrid BM25 + vector, RRF fusion  (policy terms)
                         ├──> Azure Table Storage  policies, claims
                         └──> Application Insights / Log Analytics  (PII masked before logging)

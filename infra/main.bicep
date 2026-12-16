@@ -1,7 +1,7 @@
 // Insurance self-service assistant on Azure. Everything keyless: managed identities + Entra ID RBAC.
 targetScope = 'resourceGroup'
 
-@description('EU region. Sweden Central has gpt-4o-mini in the EU Data Zone.')
+@description('EU region. Sweden Central offers gpt-4.1-mini as a regional Standard deployment.')
 param location string = 'swedencentral'
 
 param prefix string = 'insassist'
@@ -80,10 +80,10 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
 
 resource chatModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: openAi
-  name: 'gpt-4o-mini'
+  name: 'gpt-4.1-mini'
   sku: { name: 'Standard', capacity: 30 } // regional deployment, processing stays in Sweden Central
   properties: {
-    model: { format: 'OpenAI', name: 'gpt-4o-mini', version: '2024-07-18' }
+    model: { format: 'OpenAI', name: 'gpt-4.1-mini', version: '2025-04-14' }
   }
 }
 
