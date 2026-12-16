@@ -90,7 +90,7 @@ resource chatModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01'
 resource embeddingModel 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: openAi
   name: 'text-embedding-3-small'
-  sku: { name: 'Standard', capacity: 30 }
+  sku: { name: 'GlobalStandard', capacity: 30 }
   properties: {
     model: { format: 'OpenAI', name: 'text-embedding-3-small', version: '1' }
   }
